@@ -20,7 +20,7 @@
 
 ## 定时发现的订阅
 
-本 fork 通过 `.github/workflows/discover.yml` 每 6 小时自动运行一次无头发现（`tools/Discover`，等同于 Web 版的"重新发现"），在 GitHub 上查找仍在活跃更新的免费节点仓库，验证后把合并去重的结果发布到仓库内的 `output/subscriptions.txt`，同时用 `state/` 保存搜索记忆与特征库，避免重复分析同一来源。
+本 fork 通过 `.github/workflows/discover.yml` 每 6 小时自动运行一次无头发现（`tools/Discover`），通过 **16 个扩展关键词（含翻页）**、**README 内嵌节点与 Gist/GitLab/Codeberg/jsDelivr 外链识别**、以及 **12 个公开 Telegram 频道抓取**收集活跃节点源，支持 **Clash YAML / sing-box JSON 自动转标准 URI** 与 `hysteria2`/`anytls` 协议，并发下载后按 `protocol|server:port|凭据与路径哈希` 流式精确去重（上限 15 万条）发布到 `output/subscriptions.txt`，同时用 `state/` 保存搜索记忆与特征库，避免重复分析同一来源。
 
 订阅固定链接（随 main 分支更新）：
 
@@ -42,9 +42,9 @@ ProxyNodeHub 用于发现 GitHub 上活跃的免费节点仓库：分析活跃�
 | | |
 |---|---|
 | **六层探测引擎** | 特征库学习 → 硬编码映射 → 文件树筛选 → 常见路径探测 → README 解析 → 兜底候选 |
-| **并发搜索** | 8 个关键词并发请求 GitHub REST API |
+| **多渠道发现** | GitHub 扩展搜索（8 核 + 16 扩展关键词，支持翻页）+ Gist/GitLab/Codeberg 外链 + 12 个 Telegram 公开频道 |
 | **活跃度评分** | 提交频率 + 均匀度 + 自动化 + 隐蔽度，100 分制 |
-| **节点去重** | 以 `server:port` 为键去重，合并导出订阅 |
+| **节点去重与转换** | 支持 URI/Base64/Clash YAML/sing-box JSON 自动转 URI，按 `protocol\|server:port\|凭据哈希` 精确去重 |
 | **四种处理模式** | 🚀 极速 / ⚖️ 标准 / 🔍 深度 / 🐢 兼容，各自独立并发度 |
 | **自动代理** | 13 个加速镜像，自动测速、失效回退、5 分钟结果缓存 |
 | **搜索历史过滤** | 已搜索仓库自动跳过（1–30 天可调） |
@@ -107,7 +107,7 @@ Web 与客户端并非全部功能相同：本机内核安装/升级、完整检
 
 ### 拉取镜像与启动
 
-使用 [Docker Hub 镜像](https://hub.docker.com/r/helloworldz1024/proxynodehub)，无需在服务器克隆源码或安装 .NET。先确认目标提交的 [Actions](https://github.com/goodnightzsj/ProxyNodeHub/actions/workflows/build.yml) 发布成功，再拉取镜像：
+使用 [Docker Hub 镜像](https://hub.docker.com/r/helloworldz1024/proxynodehub)，无需在服务器克隆源码或安装 .NET。先确认目标提交的 [Actions](https://github.com/krisxu23/ProxyNodeHub/actions/workflows/build.yml) 发布成功，再拉取镜像：
 
 ```sh
 docker pull helloworldz1024/proxynodehub:latest
@@ -181,7 +181,7 @@ Web 地址：`http://192.168.31.122:8388`。管理员可自行在服务器安全
 
 完整对照、设计与不能原样迁移的原版缺陷见 [客户端与 Web 能力对照](docs/web-parity.md) 和 [完整复核](docs/web-parity-review.md)。实际部署版本以容器镜像摘要和 OCI 提交标签为准，不能由 README 的更新日期推断。
 
-`/live` 表示进程存活（Docker healthcheck 使用）；`/health` 表示有25小时内的有效结果，否则503。`/subscriptions.txt` 匿名提供公开订阅 URL 清单，首次成功前503，失败时保留旧结果。URI/Base64 合并复用核心的 `server:port` 去重；不转换 Clash YAML，遇到不支持的来源会明确拒绝不完整导出。完整检测/转换交给 subs-check。
+`/live` 表示进程存活（Docker healthcheck 使用）；`/health` 表示有25小时内的有效结果，否则503。`/subscriptions.txt` 匿名提供公开订阅 URL 清单，首次成功前503，失败时保留旧结果。节点导出支持 URI/Base64/Clash YAML/sing-box JSON 解析并按 `protocol|server:port|凭据哈希` 精确去重，遇到不支持或异常来源会跳过或拒绝不完整导出。完整测活与质量筛选交给下游检测器（如 `freesub` / `subs-check`）。
 
 ### 接入已有 subs-check
 

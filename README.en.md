@@ -29,9 +29,9 @@ The table describes the Windows client. Docker Web shares the discovery core and
 | | |
 |---|---|
 | **Six-layer detection engine** | Feature library → hardcoded mapping → file-tree scan → common-path probe → README parse → fallback candidates |
-| **Concurrent search** | 8 keyword queries issued in parallel across GitHub's REST API |
+| **Multi-source discovery** | GitHub REST search (8 core + 16 extended queries with pagination) + Gist/GitLab/Codeberg links + 12 public Telegram channels |
 | **Activity scoring** | 100-point model over commit frequency, regularity, automation and obscurity |
-| **Node de-duplication** | Keyed on `server:port`, merged into one subscription export |
+| **Node parsing & dedup** | Converts URI, Base64, Clash YAML and sing-box JSON (incl. `hysteria2`/`anytls`) and deduplicates by `protocol\|server:port\|credential-hash` |
 | **Four processing modes** | 🚀 Turbo / ⚖️ Standard / 🔍 Deep / 🐢 Compatible, with per-mode concurrency |
 | **Auto proxy** | 13 accel mirrors, automatic latency test, fail-over and 5-minute result caching |
 | **Search-history filter** | Recently searched repositories are skipped automatically (1–30 days, adjustable) |
@@ -94,7 +94,7 @@ These are screenshots of the current frontend, with API responses intercepted in
 
 ### Pull and run
 
-Use the [Docker Hub image](https://hub.docker.com/r/helloworldz1024/proxynodehub); the server does not need a source checkout or .NET installation. Confirm the target commit has a successful [Actions publication](https://github.com/goodnightzsj/ProxyNodeHub/actions/workflows/build.yml), then pull:
+Use the [Docker Hub image](https://hub.docker.com/r/helloworldz1024/proxynodehub); the server does not need a source checkout or .NET installation. Confirm the target commit has a successful [Actions publication](https://github.com/krisxu23/ProxyNodeHub/actions/workflows/build.yml), then pull:
 
 ```sh
 docker pull helloworldz1024/proxynodehub:latest
@@ -140,7 +140,7 @@ On a fresh volume discovery starts immediately. Subsequent runs begin six hours 
 
 `/data/state.json` owns settings, up to200 favorites, the current snapshot, search memory and the last20 runs (up to200 log entries each, with 1–30-day retention). `features.json` contains learned paths. `connections.protected` encrypts online connection settings using the persisted `keys/` key ring, also used for login protection. Protect and back up the whole volume: losing the key ring prevents decryption, while an administrator with the entire volume can decrypt it. One container per volume; an existing headless `current.json` is imported once only when `state.json` does not exist and is left untouched for rollback.
 
-`/live` is process liveness (Docker healthcheck); `/health` returns503 until a valid snapshot exists, or after25 hours without a new snapshot. Anonymous `/subscriptions.txt` lists public subscription URLs, not merged nodes or tokens. Add its reachable URL to the existing subs-check `sub-urls-remote` list; no image modification or API key is required for this feed. URI/Base64 export retains the core's `server:port` deduplication and refuses unsupported YAML input rather than producing an incomplete merge.
+`/live` is process liveness (Docker healthcheck); `/health` returns 503 until a valid snapshot exists, or after 25 hours without a new snapshot. Anonymous `/subscriptions.txt` lists public subscription URLs, not merged nodes or tokens. Core parses URI, Base64, Clash YAML and sing-box JSON and deduplicates by `protocol|server:port|credential-hash` for headless publishing.
 
 Configure GitHub Token and checker connections online under Service Settings, without recreating the container. Each connection explicitly uses a Web override, environment defaults, or disabled mode. Disabled never falls back to environment credentials. Stored secrets are write-only and never persisted in the browser; changing the checker address requires a new key. GitHub changes apply to the next run. Saving does not validate network access or start a task. Updating environment variables themselves or the administrator password still requires updating the container; a new administrator password invalidates old sessions.
 
@@ -159,7 +159,7 @@ The workflow tests Core/Web and the frontend, publishes a Windows artifact, buil
 | `DOCKERHUB_USERNAME` | **Variables → New repository variable** | `helloworldz1024` |
 | `DOCKERHUB_TOKEN` | **Secrets → New repository secret** | A Docker Hub token with push access to the target image repository |
 
-A `DOCKERHUB_TOKEN` entry in Variables alone does not work: the workflow reads `secrets.DOCKERHUB_TOKEN`. Missing credentials fail publication explicitly. Never commit or share tokens in chat; revoke and rotate exposed tokens. The optional runtime `GITHUB_TOKEN` is unrelated, and changing Actions configuration does not update existing container environment variables.
+A `DOCKERHUB_TOKEN` entry in Variables alone does not work: the workflow reads `secrets.DOCKERHUB_TOKEN`. When credentials are not configured, the Docker Hub publish step is skipped cleanly without failing the build and test workflow. Never commit or share tokens in chat; revoke and rotate exposed tokens. The optional runtime `GITHUB_TOKEN` is unrelated, and changing Actions configuration does not update existing container environment variables.
 
 Successful main/master builds publish `helloworldz1024/proxynodehub:latest` and `sha-<full-commit>`; `v*` tags publish version and SHA tags. OCI labels identify the source repository and revision. Wait for the matching Actions run, then deploy its SHA tag and verify the registry digest. The earlier `web-20261008-d6db08ef` image was built from uncommitted local source using the server Docker daemon and pushed directly, not by Actions.
 
