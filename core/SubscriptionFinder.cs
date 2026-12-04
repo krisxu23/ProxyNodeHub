@@ -8,11 +8,12 @@ namespace ProxyNodeHub;
 
 public static partial class SubscriptionFinder
 {
-    // 常见订阅文件路径 (Layer 4: 快速探测) - 精简为最高频的 8 个
+    // 常见订阅文件路径 (Layer 4: 快速探测)
     private static readonly string[] CommonPaths =
     {
-        "sub", "base64.txt", "v2ray.txt", "nodes.txt",
-        "clash.yaml", "output/v2ray-base64.txt", "output/clash.yaml", "result/sub"
+        "sub", "sub.txt", "base64.txt", "v2ray.txt", "nodes.txt", "all.txt", "mixed.txt",
+        "nodes_base64.txt", "clash.yaml", "clash.yml", "singbox.json", "sing-box.json",
+        "output/v2ray-base64.txt", "output/clash.yaml", "output/singbox.json", "result/sub"
     };
 
     /// <summary>
@@ -68,7 +69,9 @@ public static partial class SubscriptionFinder
                 feature.TotalNodes = links.Max(l => l.NodeCount);
                 feature.IsReliable = true;
                 library.Save(feature);
-                return links;
+                // 每 4 轮允许继续探测以发现仓库新增订阅文件，其余轮次直接快速返回
+                if (feature.AnalysisCount % 4 != 0)
+                    return links;
             }
         }
 
@@ -148,7 +151,7 @@ public static partial class SubscriptionFinder
                 });
 
             var l3Results = await Task.WhenAll(l3Tasks);
-            l3Links = l3Results.Where(r => r != null).Cast<SubscriptionLink>().Take(5).ToList();
+            l3Links = l3Results.Where(r => r != null).Cast<SubscriptionLink>().Take(15).ToList();
             links.AddRange(l3Links);
 
             if (links.Any(l => l.NodeCount > 0))
@@ -188,7 +191,7 @@ public static partial class SubscriptionFinder
             });
 
         var l4Results = await Task.WhenAll(l4Tasks);
-        l4Links = l4Results.Where(r => r != null).Cast<SubscriptionLink>().Take(5).ToList();
+        l4Links = l4Results.Where(r => r != null).Cast<SubscriptionLink>().Take(15).ToList();
         links.AddRange(l4Links);
 
         if (links.Any(l => l.NodeCount > 0))
@@ -201,7 +204,7 @@ public static partial class SubscriptionFinder
             return links;
         }
 
-        // ═══ Layer 5: README 订阅链接解析 ═══
+        // ═══ Layer 5: README 订阅链接与内嵌节点解析 ═══
         Log($"│  [L5] 解析 README 中的订阅链接...");
         var readmeLinks = await ParseReadmeLinks(github, readme, ct);
         if (readmeLinks.Count > 0)
@@ -210,7 +213,21 @@ public static partial class SubscriptionFinder
         {
             if (links.Any(l => l.Url == link.Url)) continue;
             links.Add(link);
-            if (links.Count >= 5) break;
+            if (links.Count >= 15) break;
+        }
+        // 若 README 正文直接内嵌节点 URI，也作为订阅源收录
+        if (!string.IsNullOrEmpty(readme) && !links.Any(l => l.Name == "README.md"))
+        {
+            var inlineCount = NodeParser.SplitNodeLines(readme).Count;
+            if (inlineCount > 0)
+            {
+                links.Add(new SubscriptionLink
+                {
+                    Name = "README.md", Url = BuildUrl(fullName, "README.md", branch),
+                    Type = "Base64", NodeCount = inlineCount, IsValid = true, IsAnalyzed = true
+                });
+                Log($"│  [L5] README.md 内嵌 {inlineCount} 个节点");
+            }
         }
         if (links.Any(l => l.NodeCount > 0))
         {
@@ -238,7 +255,7 @@ public static partial class SubscriptionFinder
         return links;
     }
 
-    /// <summary>解析 README 中的 raw.githubusercontent.com 订阅链接</summary>
+    /// <summary>解析 README 中的公开订阅链接 (Raw / Gist / jsDelivr / GitLab / Codeberg)</summary>
     private static async Task<List<SubscriptionLink>> ParseReadmeLinks(
         GitHubService github, string? readme, CancellationToken ct)
     {
@@ -246,18 +263,17 @@ public static partial class SubscriptionFinder
         if (string.IsNullOrEmpty(readme) || readme.Length < 50) return result;
 
         var regex = new Regex(
-            @"https?://raw\.githubusercontent\.com/([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)/([a-zA-Z0-9_.-]+)/([^\s\)\]""'<>,;]+)",
+            @"https://(?:raw\.githubusercontent\.com|gist\.githubusercontent\.com|cdn\.jsdelivr\.net|gitlab\.com|codeberg\.org)/[^\s\)\]""'<>,;]+",
             RegexOptions.IgnoreCase);
 
-        var seen = new HashSet<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (Match match in regex.Matches(readme))
         {
-            if (seen.Count >= 5) break;
-            var url = match.Value.TrimEnd('.', ')');
-            if (seen.Contains(url)) continue;
-            seen.Add(url);
+            if (seen.Count >= 15) break;
+            var url = match.Value.TrimEnd('.', ')', '`');
+            if (!GitHubService.IsAllowedSubscription(url) || !seen.Add(url)) continue;
 
-            var path = match.Groups[3].Value;
+            var path = new Uri(url).AbsolutePath.TrimStart('/');
             if (IsNonNodeFile(path)) continue;
 
             var content = await github.GetUrlAsync(url, ct);

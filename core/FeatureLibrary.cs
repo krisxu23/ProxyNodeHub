@@ -174,20 +174,22 @@ public static partial class SubscriptionFinder
     // 节点文件关键词 (文件名包含)
     public static readonly string[] NodeFileKeywords =
     {
-        "sub", "node", "v2ray", "vless", "trojan", "ss", "clash",
-        "proxy", "config", "mixed", "merge", "pool", "list", "free",
+        "sub", "node", "v2ray", "vless", "vmess", "trojan", "ss", "clash",
+        "proxy", "proxies", "config", "mixed", "merge", "pool", "list", "free",
         "air", "shield", "star", "vip", "mix", "sub3", "8eb", "9pb",
-        "rocket", "filter", "lifetime", "channel", "server", "clean"
+        "rocket", "filter", "lifetime", "channel", "server", "clean",
+        "hysteria", "hy2", "tuic", "anytls", "reality", "singbox", "sing-box",
+        "mihomo", "xray", "all", "verified", "alive", "latest", "fast"
     };
 
-    // 排除的文件模式
+    // 排除的文件模式 (避免误杀 latest.txt / speedtest.txt / tested.txt 等节点文件)
     private static readonly string[] ExcludePatterns =
     {
         ".png", ".jpg", ".gif", ".svg", ".ico", ".md", ".lock",
         ".sum", ".mod", ".gitignore", ".gitattributes", ".csv",
         "license", "changelog", "dockerfile", "makefile",
-        ".github/", "node_modules/", "test", "example", "sample",
-        ".env", "config.yaml.example"
+        ".github/", "node_modules/", "/test/", "/tests/", "test_",
+        "example", "sample", ".env", "config.yaml.example"
     };
 
     /// <summary>判断文件是否可能是节点文件</summary>
@@ -214,14 +216,14 @@ public static partial class SubscriptionFinder
         return true;
     }
 
-    /// <summary>从文件树中筛选候选节点文件 (按优先级排序, 最多 8 个)</summary>
+    /// <summary>从文件树中筛选候选节点文件 (按优先级排序, 最多 20 个)</summary>
     public static List<string> GetCandidateFiles(List<string> fileTree)
     {
         return fileTree
             .Where(IsCandidateNodeFile)
             .OrderBy(f => f.Count(c => c == '/'))    // 浅层优先
             .ThenBy(f => f.Length)                     // 短文件名优先
-            .Take(8)                                   // 最多 8 个候选 (减少 HTTP 请求)
+            .Take(20)                                  // 覆盖多协议/分地区订阅文件
             .ToList();
     }
 }

@@ -33,8 +33,9 @@ jobs:
         run: dotnet run --project tools/Discover
         env:
           PROXYNODEHUB_PAT: ${{ secrets.PROXYNODEHUB_PAT }}
-          # 每轮处理的仓库数（默认 10 太少，50 能在 15 分钟预算内跑完；上限 100）。
-          PROXYNODEHUB_REPO_COUNT: '50'
+          # 每轮处理的仓库数与分析并发度
+          PROXYNODEHUB_REPO_COUNT: '80'
+          PROXYNODEHUB_CONCURRENCY: '4'
 
       - name: Commit published subscriptions
         run: |

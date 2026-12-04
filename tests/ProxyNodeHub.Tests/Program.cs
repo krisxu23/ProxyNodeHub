@@ -52,6 +52,19 @@ Check(NodeParser.CountNodes("proxies: [{name: \"节点 🧪\", type: ss, server:
 Check(NodeParser.CountNodes("invalid") == 0, "Invalid subscription");
 var merged = NodeParser.MergeNodes([node, node]);
 Check(merged.total == 2 && merged.unique == 1, "Existing merge semantics");
+Check(NodeParser.SplitNodeLines("hysteria2://pw@example.com:443#h\nanytls://pw@example.com:8443#a").Count == 2,
+    "Support hysteria2 and anytls protocols");
+var clashMerged = NodeParser.MergeNodes(["proxies:\n  - {name: c1, type: trojan, server: example.com, port: 443, password: pw1}\n"]);
+Check(clashMerged.unique == 1 && clashMerged.plain.StartsWith("trojan://"), "Extract Clash YAML proxies to URI");
+var sbMerged = NodeParser.MergeNodes(["{\"outbounds\":[{\"type\":\"vless\",\"tag\":\"s1\",\"server\":\"example.com\",\"server_port\":443,\"uuid\":\"11111111-1111-1111-1111-111111111111\"}]}"]);
+Check(sbMerged.unique == 1 && sbMerged.plain.StartsWith("vless://"), "Extract sing-box JSON outbounds to URI");
+var cdnDedup = NodeParser.MergeNodes([
+    "vless://11111111-1111-1111-1111-111111111111@104.16.1.1:443?type=ws&path=%2Fa#a",
+    "vless://22222222-2222-2222-2222-222222222222@104.16.1.1:443?type=ws&path=%2Fb#b"
+]);
+Check(cdnDedup.unique == 2, "Dedup key distinguishes different credentials/paths on same host:port");
+Check(SubscriptionFinder.IsCandidateNodeFile("latest.txt"), "latest.txt must not be excluded by test filter");
+Check(GitHubService.IsAllowedSubscription("https://gist.githubusercontent.com/user/id/raw/sub.txt"), "Allow Gist raw URLs");
 var repo = new RepoInfo { FullName = "fixture/repo", Stars = 42,
     Links = [new() { NodeCount = 10, IsAnalyzed = true }] };
 Check(GitHubAnalyzer.BestNodeCount(repo) == 10, "Best validated count");

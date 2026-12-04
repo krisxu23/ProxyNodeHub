@@ -1,6 +1,8 @@
 using System.Collections.Concurrent;
+using System.Net;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using ProxyNodeHub;
 using ProxyNodeHub.Web;
 
@@ -83,12 +85,18 @@ internal static class Program
         try
         {
             var settings = store.State.Settings;
-            // 环境变量可覆盖每轮处理的仓库数（state 里存的是旧默认值 10，不改文件也能调大）。
+            // 环境变量可覆盖每轮处理的仓库数与分析并发度。
             var repoCountRaw = Environment.GetEnvironmentVariable("PROXYNODEHUB_REPO_COUNT");
             if (int.TryParse(repoCountRaw, out var repoCountOverride) && repoCountOverride is >= 1 and <= 100)
             {
                 settings = settings with { RepoCount = repoCountOverride };
                 Log($"每轮仓库数覆盖为 {repoCountOverride}（环境变量 PROXYNODEHUB_REPO_COUNT）。");
+            }
+            var concRaw = Environment.GetEnvironmentVariable("PROXYNODEHUB_CONCURRENCY");
+            if (int.TryParse(concRaw, out var concOverride) && concOverride is >= 1 and <= 10)
+            {
+                settings = settings with { AnalysisConcurrency = concOverride };
+                Log($"分析并发度覆盖为 {concOverride}（环境变量 PROXYNODEHUB_CONCURRENCY）。");
             }
             await github.ConfigurePublicMirrorAsync(settings.DownloadMirror, CancellationToken.None);
             var exclusions = StateStore.ExplorationExclusions(store.State, started);
@@ -134,12 +142,13 @@ internal static class Program
     {
         var found = new Dictionary<string, GitHubRepo>(StringComparer.OrdinalIgnoreCase);
         var failedSearches = 0;
-        foreach (var query in DiscoveryEngine.Queries(settings.InactiveDays))
+        var queries = DiscoveryEngine.Queries(settings.InactiveDays);
+        foreach (var query in queries)
         {
             ct.ThrowIfCancellationRequested();
             try
             {
-                foreach (var repo in await github.SearchReposAsync(query, 30, ct))
+                foreach (var repo in await github.SearchReposAsync(query, 30, ct, page: 1))
                     if (!repo.Fork && !GitHubAnalyzer.IsStale(repo) && !exclusions.Contains(repo.FullName))
                         found.TryAdd(repo.FullName, repo);
             }
@@ -151,6 +160,24 @@ internal static class Program
             }
             // 搜索接口有独立的每分钟预算，即使带 Token 也要限速。
             await Task.Delay(TimeSpan.FromSeconds(1), ct);
+        }
+        // 若候选仍不足目标仓库数，补充第 2 页扩展覆盖面
+        if (found.Count < settings.RepoCount)
+        {
+            foreach (var query in queries.Take(6))
+            {
+                ct.ThrowIfCancellationRequested();
+                try
+                {
+                    foreach (var repo in await github.SearchReposAsync(query, 30, ct, page: 2))
+                        if (!repo.Fork && !GitHubAnalyzer.IsStale(repo) && !exclusions.Contains(repo.FullName))
+                            found.TryAdd(repo.FullName, repo);
+                }
+                catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+                catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException) { }
+                await Task.Delay(TimeSpan.FromSeconds(1), ct);
+                if (found.Count >= settings.RepoCount) break;
+            }
         }
         if (found.Count == 0)
             throw new InvalidDataException(exclusions.Count > 0
@@ -198,42 +225,111 @@ internal static class Program
         return (results.OfType<RepoInfo>().OrderByDescending(r => r.Score).ToArray(), failed);
     }
 
+    private static readonly string[] TelegramChannels =
+    {
+        "v2rayng_org", "v2ray_free_conf", "PrivateVPNs", "FreeV2rays",
+        "v2ray_configs_pool", "ConfigsHUB", "Hope_Net", "OutlineVpnOfficial",
+        "meli_proxyy", "V2rayNGn", "forwardv2ray", "vpnfail_v2ray"
+    };
+
+    private static readonly Regex TgUriRegex = new(
+        @"(?:vmess|vless|trojan|ss|ssr|hy2|hysteria2|hysteria|tuic|anytls)://[^\s""'<>\\`<]+",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    /// <summary>从公开 Telegram 频道网页版 (t.me/s/...) 抓取最新节点 URI</summary>
+    private static async Task<List<string>> FetchTelegramChannelsAsync(CancellationToken ct)
+    {
+        var nodes = new ConcurrentBag<string>();
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+        http.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (compatible; ProxyNodeHub/1.0)");
+        using var limit = new SemaphoreSlim(6, 6);
+
+        await Task.WhenAll(TelegramChannels.Select(async ch =>
+        {
+            await limit.WaitAsync(ct);
+            try
+            {
+                var html = await http.GetStringAsync($"https://t.me/s/{ch}", ct);
+                var decoded = WebUtility.HtmlDecode(html);
+                foreach (Match m in TgUriRegex.Matches(decoded))
+                {
+                    var uri = m.Value.TrimEnd('.', ',', ';', '\'', '"', ')');
+                    if (uri.Length > 12) nodes.Add(uri);
+                }
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+            catch { }
+            finally { limit.Release(); }
+        }));
+
+        var list = nodes.ToList();
+        Log($"Telegram 公开频道补充抓取 {list.Count} 条原始节点。");
+        return list;
+    }
+
     /// <summary>
-    /// 合并去重订阅文本，输出格式与 web 的 SubscriptionExporter（plain）一致：
-    /// 解析每个订阅 → 按 server:port 去重 → 一行一个节点 URI。
-    /// 与 Web 的差异：单条下载失败或内容异常时跳过该条并记录，
-    /// 而不是整轮放弃——定时任务不该因为某个历史仓库删了文件就永远发不出新订阅。
+    /// 并发下载全部订阅 + 增量流式精确去重 (不再因总下载体积超过 16 MiB 而整轮失败)。
+    /// 同时聚合 Telegram 公开频道抓取到的节点。
     /// </summary>
     private static async Task<string> MergeSubscriptionsAsync(GitHubService github, string[] urls, CancellationToken ct)
     {
-        var contents = new List<string>();
-        var bytes = 0;
+        const int maxUniqueNodes = 150_000;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var uniqueNodes = new List<string>();
+        var gate = new object();
+        var total = 0;
+        var okCount = 0;
         var skipped = 0;
-        foreach (var url in urls)
+
+        void AddContent(string content)
         {
-            ct.ThrowIfCancellationRequested();
+            var lines = NodeParser.SplitNodeLines(content);
+            if (lines.Count == 0) return;
+            lock (gate)
+            {
+                foreach (var line in lines)
+                {
+                    total++;
+                    if (uniqueNodes.Count >= maxUniqueNodes) continue;
+                    var key = NodeParser.GetDedupKey(line) ?? "h:" + line;
+                    if (seen.Add(key)) uniqueNodes.Add(line);
+                }
+            }
+        }
+
+        using var limit = new SemaphoreSlim(10, 10);
+        var tgTask = FetchTelegramChannelsAsync(ct);
+        var dlTasks = urls.Select(async url =>
+        {
+            await limit.WaitAsync(ct);
             try
             {
                 var content = await github.GetUrlAsync(url, ct)
                     ?? throw new HttpRequestException("Subscription download failed.");
                 if (NodeParser.SplitNodeLines(content).Count == 0)
-                    throw new InvalidDataException("包含非 URI/Base64 订阅。");
-                bytes += Encoding.UTF8.GetByteCount(content);
-                if (bytes > 16 * 1024 * 1024) throw new InvalidDataException("合并内容超过 16 MiB。");
-                contents.Add(content);
+                    throw new InvalidDataException("不包含可解析节点。");
+                AddContent(content);
+                Interlocked.Increment(ref okCount);
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
             catch (Exception ex) when (ex is HttpRequestException or InvalidDataException)
             {
-                skipped++;
+                Interlocked.Increment(ref skipped);
                 Log($"跳过无法使用的订阅 {url}：{ex.Message}");
             }
-        }
-        if (contents.Count == 0) throw new InvalidDataException("所有订阅下载均失败，未输出不完整的合并结果。");
-        if (skipped > 0) Log($"共跳过 {skipped} 条失效订阅，发布其余 {contents.Count} 条。");
-        var (plain, _, total, unique) = NodeParser.MergeNodes(contents);
-        Log($"合并 {total} 条节点，去重后 {unique} 条。");
-        return plain + "\n";
+            finally { limit.Release(); }
+        });
+
+        await Task.WhenAll(dlTasks);
+        var tgNodes = await tgTask;
+        if (tgNodes.Count > 0)
+            AddContent(string.Join("\n", tgNodes));
+
+        if (uniqueNodes.Count == 0)
+            throw new InvalidDataException("所有订阅下载与频道抓取均未产出可用节点，未覆盖结果。");
+        if (skipped > 0) Log($"共跳过 {skipped} 条失效订阅，成功处理 {okCount} 条订阅。");
+        Log($"合并 {total} 条节点，精确去重后 {uniqueNodes.Count} 条。");
+        return string.Join("\n", uniqueNodes) + "\n";
     }
 
     private static string FindRepoRoot()

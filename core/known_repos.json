@@ -25,6 +25,20 @@
     { "full_name": "Vanic24/VPN", "path": "MIX", "type": "Base64" },
     { "full_name": "Vanic24/VPN", "path": "Sub3", "type": "Base64" },
     { "full_name": "Vanic24/VPN", "path": "8EB", "type": "Base64" },
-    { "full_name": "Vanic24/VPN", "path": "9PB", "type": "Base64" }
+    { "full_name": "Vanic24/VPN", "path": "9PB", "type": "Base64" },
+    { "full_name": "ShatakVPN/ConfigForge-V2Ray", "path": "configs/all.txt", "type": "Base64" },
+    { "full_name": "10ium/HiN-VPN", "path": "subscription/base64/mix", "type": "Base64" },
+    { "full_name": "10ium/telegram-configs-collector", "path": "protocols/hysteria", "type": "Base64" },
+    { "full_name": "10ium/telegram-configs-collector", "path": "security/tls", "type": "Base64" },
+    { "full_name": "Epodonios/v2ray-configs", "path": "All_Configs_base64_Sub.txt", "type": "Base64" },
+    { "full_name": "barry-far/V2ray-Config", "path": "All_Configs_base64_Sub.txt", "type": "Base64" },
+    { "full_name": "ALIILAPRO/v2rayNG-Config", "path": "sub.txt", "type": "Base64" },
+    { "full_name": "MahanKenway/Freedom-V2Ray", "path": "configs/mix_sub.txt", "type": "Base64" },
+    { "full_name": "snakem982/proxypool", "path": "source/v2ray-2.txt", "type": "Base64" },
+    { "full_name": "snakem982/proxypool", "path": "source/clash-meta-2.yaml", "type": "Clash" },
+    { "full_name": "PuddinCat/BestClash", "path": "proxies.yaml", "type": "Clash" },
+    { "full_name": "freefq/free", "path": "v2", "type": "Base64" },
+    { "full_name": "igareck/vpn-configs-for-russia", "path": "BLACK_VLESS_RUS.txt", "type": "Base64" },
+    { "full_name": "igareck/vpn-configs-for-russia", "path": "BLACK_SS+All_RUS.txt", "type": "Base64" }
   ]
 }

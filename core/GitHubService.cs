@@ -133,10 +133,10 @@ public class GitHubService : IDisposable
     public void Dispose() { _httpApi.Dispose(); _httpRaw.Dispose(); }
 
     // ── REST: 搜索 ──
-    public async Task<List<GitHubRepo>> SearchReposAsync(string query, int perPage, CancellationToken ct = default)
+    public async Task<List<GitHubRepo>> SearchReposAsync(string query, int perPage, CancellationToken ct = default, int page = 1)
     {
         ct.ThrowIfCancellationRequested();
-            var url = $"{ApiBase}/search/repositories?q={Uri.EscapeDataString(query)}&sort=updated&order=desc&per_page={perPage}";
+            var url = $"{ApiBase}/search/repositories?q={Uri.EscapeDataString(query)}&sort=updated&order=desc&per_page={perPage}&page={page}";
             using var resp = await _httpApi.GetAsync(url, ct);
             resp.EnsureSuccessStatusCode();
             var json = await resp.Content.ReadAsStringAsync(ct);
@@ -337,7 +337,8 @@ public class GitHubService : IDisposable
     public static bool IsAllowedSubscription(string value) =>
         Uri.TryCreate(value, UriKind.Absolute, out var uri) && uri.Scheme == "https" &&
         uri.IsDefaultPort && uri.UserInfo.Length == 0 && uri.Query.Length == 0 &&
-        (uri.Host == "raw.githubusercontent.com" || uri.Host == "nodes.udptoos.com");
+        uri.Host is "raw.githubusercontent.com" or "gist.githubusercontent.com" or "nodes.udptoos.com"
+            or "cdn.jsdelivr.net" or "gitlab.com" or "codeberg.org";
 
     public static string RawUrl(string fullName, string path, string branch) =>
         $"https://raw.githubusercontent.com/{fullName}/{Uri.EscapeDataString(branch)}/{string.Join('/', path.Split('/').Select(Uri.EscapeDataString))}";

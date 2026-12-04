@@ -8,9 +8,14 @@ public static class DiscoveryEngine
     public static string[] Queries(int days = 7)
     {
         var since = DateTime.UtcNow.AddDays(-days).ToString("yyyy-MM-dd");
-        return new[] { "v2ray nodes", "free proxy subscription", "clash nodes", "免费节点",
-            "v2ray 订阅", "free v2ray", "trojan nodes", "sing-box subscription" }
-            .Select(q => $"{q} pushed:>{since}").ToArray();
+        return new[]
+        {
+            "v2ray nodes", "free proxy subscription", "clash nodes", "免费节点",
+            "v2ray 订阅", "free v2ray", "trojan nodes", "sing-box subscription",
+            "vless reality", "hysteria2", "v2ray-configs", "xray-configs",
+            "clash-meta", "mihomo subscription", "telegram-configs", "free-proxies"
+        }
+        .Select(q => $"{q} pushed:>{since}").ToArray();
     }
 
     public static async Task<AnalysisResult> AnalyzeAsync(GitHubService github, RepoInfo repo, CancellationToken ct,
