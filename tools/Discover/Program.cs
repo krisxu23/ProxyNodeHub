@@ -142,7 +142,7 @@ internal static class Program
     {
         var found = new Dictionary<string, GitHubRepo>(StringComparer.OrdinalIgnoreCase);
         var failedSearches = 0;
-        var queries = DiscoveryEngine.Queries(settings.InactiveDays);
+        var queries = DiscoveryEngine.ExtendedQueries(settings.InactiveDays);
         foreach (var query in queries)
         {
             ct.ThrowIfCancellationRequested();

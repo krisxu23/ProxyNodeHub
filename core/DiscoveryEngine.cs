@@ -8,6 +8,14 @@ public static class DiscoveryEngine
     public static string[] Queries(int days = 7)
     {
         var since = DateTime.UtcNow.AddDays(-days).ToString("yyyy-MM-dd");
+        return new[] { "v2ray nodes", "free proxy subscription", "clash nodes", "免费节点",
+            "v2ray 订阅", "free v2ray", "trojan nodes", "sing-box subscription" }
+            .Select(q => $"{q} pushed:>{since}").ToArray();
+    }
+
+    public static string[] ExtendedQueries(int days = 7)
+    {
+        var since = DateTime.UtcNow.AddDays(-days).ToString("yyyy-MM-dd");
         return new[]
         {
             "v2ray nodes", "free proxy subscription", "clash nodes", "免费节点",

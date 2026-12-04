@@ -273,8 +273,13 @@ public static partial class SubscriptionFinder
             var url = match.Value.TrimEnd('.', ')', '`');
             if (!GitHubService.IsAllowedSubscription(url) || !seen.Add(url)) continue;
 
-            var path = new Uri(url).AbsolutePath.TrimStart('/');
-            if (IsNonNodeFile(path)) continue;
+            var uriObj = new Uri(url);
+            var rawPath = uriObj.AbsolutePath.TrimStart('/');
+            // raw.githubusercontent.com/{owner}/{repo}/{branch}/{path...} → 取 {path...}
+            var path = uriObj.Host.Equals("raw.githubusercontent.com", StringComparison.OrdinalIgnoreCase)
+                ? string.Join('/', rawPath.Split('/', 4).Skip(3))
+                : rawPath;
+            if (string.IsNullOrEmpty(path) || IsNonNodeFile(path)) continue;
 
             var content = await github.GetUrlAsync(url, ct);
             if (string.IsNullOrEmpty(content) || content.Length < 50) continue;
