@@ -104,8 +104,10 @@ jobs:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
           set -euo pipefail
-          : "${DOCKERHUB_USERNAME:?Set the DOCKERHUB_USERNAME repository variable}"
-          : "${DOCKERHUB_TOKEN:?Set the DOCKERHUB_TOKEN repository secret}"
+          if [[ -z "${DOCKERHUB_USERNAME}" || -z "${DOCKERHUB_TOKEN}" ]]; then
+            echo "DOCKERHUB_USERNAME or DOCKERHUB_TOKEN not configured; skipping Docker Hub publish."
+            exit 0
+          fi
           image="$DOCKERHUB_USERNAME/proxynodehub"
           printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
           docker tag proxynodehub:ci "$image:sha-$GITHUB_SHA"
