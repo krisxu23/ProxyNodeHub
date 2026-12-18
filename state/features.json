@@ -24,9 +24,9 @@
       "sub",
       "sub"
     ],
-    "TotalNodes": 18,
-    "LastAnalyzed": "2026-12-17T21:56:24.1538167+00:00",
-    "AnalysisCount": 145,
+    "TotalNodes": 20,
+    "LastAnalyzed": "2026-12-18T04:49:04.1968355+00:00",
+    "AnalysisCount": 146,
     "IsReliable": true
   },
   "eris4444/eris-panel-manager": {
@@ -49,9 +49,9 @@
       "nodes.txt",
       "nodes.txt"
     ],
-    "TotalNodes": 8,
-    "LastAnalyzed": "2026-12-17T21:56:25.5804851+00:00",
-    "AnalysisCount": 142,
+    "TotalNodes": 7,
+    "LastAnalyzed": "2026-12-18T04:49:05.7790559+00:00",
+    "AnalysisCount": 143,
     "IsReliable": true
   },
   "Au1rxx/free-vpn-subscriptions": {
@@ -74,9 +74,9 @@
       "output/clash.yaml",
       "output/singbox.json"
     ],
-    "TotalNodes": 1950,
-    "LastAnalyzed": "2026-12-17T21:56:23.1539124+00:00",
-    "AnalysisCount": 69,
+    "TotalNodes": 1954,
+    "LastAnalyzed": "2026-12-18T04:49:03.8676154+00:00",
+    "AnalysisCount": 70,
     "IsReliable": true
   },
   "scar8969/subforge": {
@@ -100,8 +100,8 @@
       "2025/7/sing-box.json"
     ],
     "TotalNodes": 169,
-    "LastAnalyzed": "2026-12-17T05:23:23.1361378+00:00",
-    "AnalysisCount": 34,
+    "LastAnalyzed": "2026-12-18T04:49:07.0905478+00:00",
+    "AnalysisCount": 35,
     "IsReliable": true
   },
   "Vanic24/VPN": {
@@ -131,11 +131,15 @@
       "MIX",
       "Sub3",
       "8EB",
+      "9PB",
+      "MIX",
+      "Sub3",
+      "8EB",
       "9PB"
     ],
     "TotalNodes": 318,
-    "LastAnalyzed": "2026-12-17T21:56:23.9256372+00:00",
-    "AnalysisCount": 135,
+    "LastAnalyzed": "2026-12-18T04:49:06.699047+00:00",
+    "AnalysisCount": 136,
     "IsReliable": true
   },
   "gslege/CloudflareIP": {
@@ -145,8 +149,8 @@
       "Vless.txt"
     ],
     "TotalNodes": 20,
-    "LastAnalyzed": "2026-12-17T21:56:24.6169359+00:00",
-    "AnalysisCount": 139,
+    "LastAnalyzed": "2026-12-18T04:49:05.7293277+00:00",
+    "AnalysisCount": 140,
     "IsReliable": true
   },
   "lerjtl/Testfree": {
@@ -154,8 +158,8 @@
     "Category": 1,
     "KnownSubPaths": [],
     "TotalNodes": 20,
-    "LastAnalyzed": "2026-12-17T21:56:28.3484428+00:00",
-    "AnalysisCount": 97,
+    "LastAnalyzed": "2026-12-18T04:49:08.4138722+00:00",
+    "AnalysisCount": 98,
     "IsReliable": false
   },
   "twj0/subseek": {
@@ -282,8 +286,8 @@
     "Category": 1,
     "KnownSubPaths": [],
     "TotalNodes": 30,
-    "LastAnalyzed": "2026-12-17T12:43:48.2388191+00:00",
-    "AnalysisCount": 136,
+    "LastAnalyzed": "2026-12-18T04:49:11.8982539+00:00",
+    "AnalysisCount": 137,
     "IsReliable": false
   },
   "nodesradar/nodesradar-zh": {
@@ -303,9 +307,9 @@
       "mixed_iran.txt",
       "mixed_iran.txt"
     ],
-    "TotalNodes": 547,
-    "LastAnalyzed": "2026-12-17T21:56:25.9653697+00:00",
-    "AnalysisCount": 80,
+    "TotalNodes": 533,
+    "LastAnalyzed": "2026-12-18T04:49:05.5525636+00:00",
+    "AnalysisCount": 81,
     "IsReliable": true
   },
   "LeilaoMi/AutoMergePublicNodes-Optimized": {
@@ -367,9 +371,9 @@
       "sub/v2ray.txt",
       "sub/base64.txt"
     ],
-    "TotalNodes": 1066,
-    "LastAnalyzed": "2026-12-17T12:43:57.4468292+00:00",
-    "AnalysisCount": 79,
+    "TotalNodes": 1312,
+    "LastAnalyzed": "2026-12-18T04:49:12.2498973+00:00",
+    "AnalysisCount": 80,
     "IsReliable": true
   },
   "chengaopan/AutoMergePublicNodes": {
@@ -415,9 +419,9 @@
       "sub/sub.txt",
       "sub/sub_plain.txt"
     ],
-    "TotalNodes": 408,
-    "LastAnalyzed": "2026-12-17T21:56:36.2290099+00:00",
-    "AnalysisCount": 136,
+    "TotalNodes": 511,
+    "LastAnalyzed": "2026-12-18T04:49:11.0231834+00:00",
+    "AnalysisCount": 137,
     "IsReliable": true
   },
   "crossxx-labs/free-proxy": {
@@ -425,8 +429,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:35.4920063+00:00",
-    "AnalysisCount": 144,
+    "LastAnalyzed": "2026-12-18T04:49:09.4765761+00:00",
+    "AnalysisCount": 145,
     "IsReliable": false
   },
   "Thordata/awesome-free-proxy-list": {
@@ -439,9 +443,9 @@
       "proxies/clash/socks5.yaml",
       "proxies/clash/stable.yaml"
     ],
-    "TotalNodes": 134,
-    "LastAnalyzed": "2026-12-17T21:56:36.6927946+00:00",
-    "AnalysisCount": 142,
+    "TotalNodes": 500,
+    "LastAnalyzed": "2026-12-18T04:49:11.4139313+00:00",
+    "AnalysisCount": 143,
     "IsReliable": true
   },
   "Alirewa/V2ray-Configs": {
@@ -454,8 +458,8 @@
       "config.txt"
     ],
     "TotalNodes": 2000,
-    "LastAnalyzed": "2026-12-17T21:56:36.4021878+00:00",
-    "AnalysisCount": 137,
+    "LastAnalyzed": "2026-12-18T04:49:10.7651963+00:00",
+    "AnalysisCount": 138,
     "IsReliable": true
   },
   "sunmiao4458/free-proxy-airport": {
@@ -465,9 +469,9 @@
       "docs/clash.yaml",
       "output/clash.yaml"
     ],
-    "TotalNodes": 74,
-    "LastAnalyzed": "2026-12-17T12:43:54.9045371+00:00",
-    "AnalysisCount": 129,
+    "TotalNodes": 81,
+    "LastAnalyzed": "2026-12-18T04:49:11.5474318+00:00",
+    "AnalysisCount": 130,
     "IsReliable": true
   },
   "nostalume/FreeNodes": {
@@ -530,9 +534,9 @@
       "output/v2ray-base64.txt",
       "nodes/singbox.json"
     ],
-    "TotalNodes": 1953,
-    "LastAnalyzed": "2026-12-17T21:56:36.9046702+00:00",
-    "AnalysisCount": 84,
+    "TotalNodes": 1954,
+    "LastAnalyzed": "2026-12-18T04:49:11.3410687+00:00",
+    "AnalysisCount": 85,
     "IsReliable": true
   },
   "worldmarketing02-design/proxy-master-list": {
@@ -584,9 +588,9 @@
       "Best-Results/proxies.txt",
       "Best-Results/clash-provider.yaml"
     ],
-    "TotalNodes": 639,
-    "LastAnalyzed": "2026-12-17T21:56:30.6629723+00:00",
-    "AnalysisCount": 138,
+    "TotalNodes": 628,
+    "LastAnalyzed": "2026-12-18T04:49:08.9973859+00:00",
+    "AnalysisCount": 139,
     "IsReliable": true
   },
   "owenlee3/my-nodes": {
@@ -596,9 +600,9 @@
       "output/clash.yaml",
       "output/shadowrocket.txt"
     ],
-    "TotalNodes": 132,
-    "LastAnalyzed": "2026-12-17T05:23:26.5387007+00:00",
-    "AnalysisCount": 109,
+    "TotalNodes": 148,
+    "LastAnalyzed": "2026-12-18T04:49:10.3168732+00:00",
+    "AnalysisCount": 110,
     "IsReliable": true
   },
   "hamzawih0/zorVPN": {
@@ -611,8 +615,8 @@
       "ZorVPN-singbox.json"
     ],
     "TotalNodes": 50,
-    "LastAnalyzed": "2026-12-17T21:56:37.0488679+00:00",
-    "AnalysisCount": 114,
+    "LastAnalyzed": "2026-12-18T04:49:10.6314402+00:00",
+    "AnalysisCount": 115,
     "IsReliable": true
   },
   "mahdyaralipor/v2all": {
@@ -621,9 +625,9 @@
     "KnownSubPaths": [
       "real_sub.txt"
     ],
-    "TotalNodes": 16,
-    "LastAnalyzed": "2026-12-17T21:56:37.1970664+00:00",
-    "AnalysisCount": 117,
+    "TotalNodes": 15,
+    "LastAnalyzed": "2026-12-18T04:49:10.4412231+00:00",
+    "AnalysisCount": 118,
     "IsReliable": true
   },
   "junjun266/FreeProxyGo": {
@@ -631,8 +635,8 @@
     "Category": 1,
     "KnownSubPaths": [],
     "TotalNodes": 6,
-    "LastAnalyzed": "2026-12-17T05:23:29.0911137+00:00",
-    "AnalysisCount": 84,
+    "LastAnalyzed": "2026-12-18T04:49:05.9878366+00:00",
+    "AnalysisCount": 85,
     "IsReliable": false
   },
   "yuluo688/clash-hot-countries": {
@@ -658,8 +662,8 @@
       "subs/bundles/best.txt"
     ],
     "TotalNodes": 29112,
-    "LastAnalyzed": "2026-12-17T21:56:36.4033039+00:00",
-    "AnalysisCount": 77,
+    "LastAnalyzed": "2026-12-18T04:49:11.8440425+00:00",
+    "AnalysisCount": 78,
     "IsReliable": true
   },
   "asgharkapk/Sub-Config-Extractor": {
@@ -701,8 +705,8 @@
       "result/singbox.json"
     ],
     "TotalNodes": 500,
-    "LastAnalyzed": "2026-12-17T05:23:21.9999979+00:00",
-    "AnalysisCount": 101,
+    "LastAnalyzed": "2026-12-18T04:49:04.7765725+00:00",
+    "AnalysisCount": 102,
     "IsReliable": true
   },
   "mid8568/My-V2Ray-Nodes-Clean": {
@@ -723,9 +727,9 @@
       "nodes_base64.txt",
       "nodes.txt"
     ],
-    "TotalNodes": 3744,
-    "LastAnalyzed": "2026-12-17T21:56:29.4800147+00:00",
-    "AnalysisCount": 92,
+    "TotalNodes": 4423,
+    "LastAnalyzed": "2026-12-18T04:49:05.4617088+00:00",
+    "AnalysisCount": 93,
     "IsReliable": true
   },
   "VoroninaYanina/free-nodes": {
@@ -733,8 +737,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:27.5063002+00:00",
-    "AnalysisCount": 70,
+    "LastAnalyzed": "2026-12-18T04:49:06.35637+00:00",
+    "AnalysisCount": 71,
     "IsReliable": false
   },
   "free-proxy-nodes/free-nodes": {
@@ -742,8 +746,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:27.5578326+00:00",
-    "AnalysisCount": 62,
+    "LastAnalyzed": "2026-12-18T04:49:06.4710953+00:00",
+    "AnalysisCount": 63,
     "IsReliable": false
   },
   "crashgfw/free-airport-nodes": {
@@ -751,8 +755,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:27.7415308+00:00",
-    "AnalysisCount": 51,
+    "LastAnalyzed": "2026-12-18T04:49:06.5640986+00:00",
+    "AnalysisCount": 52,
     "IsReliable": false
   },
   "ninjastrikers/nexus-nodes": {
@@ -865,8 +869,8 @@
       "source/clash-meta-2.yaml"
     ],
     "TotalNodes": 64,
-    "LastAnalyzed": "2026-12-17T12:43:49.3033911+00:00",
-    "AnalysisCount": 94,
+    "LastAnalyzed": "2026-12-18T04:49:07.9204043+00:00",
+    "AnalysisCount": 95,
     "IsReliable": true
   },
   "awesome-vpn/awesome-vpn": {
@@ -878,9 +882,9 @@
       "sing-box.json",
       "config/node_ledger.json"
     ],
-    "TotalNodes": 2267,
-    "LastAnalyzed": "2026-12-17T05:23:21.3562988+00:00",
-    "AnalysisCount": 43,
+    "TotalNodes": 2263,
+    "LastAnalyzed": "2026-12-18T04:49:04.4162293+00:00",
+    "AnalysisCount": 44,
     "IsReliable": true
   },
   "vincent20240707/free-v2ray-nodes": {
@@ -890,8 +894,8 @@
       "nodes.txt"
     ],
     "TotalNodes": 50,
-    "LastAnalyzed": "2026-12-12T05:37:10.140218+00:00",
-    "AnalysisCount": 22,
+    "LastAnalyzed": "2026-12-18T04:49:06.2278351+00:00",
+    "AnalysisCount": 23,
     "IsReliable": true
   },
   "TG-NAV/nodeshare": {
@@ -899,8 +903,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T05:23:23.1267176+00:00",
-    "AnalysisCount": 38,
+    "LastAnalyzed": "2026-12-18T04:49:07.1084552+00:00",
+    "AnalysisCount": 39,
     "IsReliable": false
   },
   "HakurouKen/free-node": {
@@ -917,8 +921,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-12T05:37:09.3326273+00:00",
-    "AnalysisCount": 32,
+    "LastAnalyzed": "2026-12-18T04:49:07.8715486+00:00",
+    "AnalysisCount": 33,
     "IsReliable": false
   },
   "idtheo/V2Ray-CleanIPs-Servers": {
@@ -930,8 +934,8 @@
       "archive/V2ray-Config-Small.txt"
     ],
     "TotalNodes": 3348,
-    "LastAnalyzed": "2026-12-17T21:56:26.7976724+00:00",
-    "AnalysisCount": 66,
+    "LastAnalyzed": "2026-12-18T04:49:07.8531039+00:00",
+    "AnalysisCount": 67,
     "IsReliable": true
   },
   "LalatinaHub/Mineral": {
@@ -950,8 +954,8 @@
     "Category": 1,
     "KnownSubPaths": [],
     "TotalNodes": 3,
-    "LastAnalyzed": "2026-12-17T12:43:45.3076688+00:00",
-    "AnalysisCount": 48,
+    "LastAnalyzed": "2026-12-18T04:49:08.1703618+00:00",
+    "AnalysisCount": 49,
     "IsReliable": false
   },
   "Barabama/FreeNodes": {
@@ -989,8 +993,8 @@
       "sub.txt"
     ],
     "TotalNodes": 20,
-    "LastAnalyzed": "2026-12-17T21:56:24.4147864+00:00",
-    "AnalysisCount": 118,
+    "LastAnalyzed": "2026-12-18T04:49:04.0325683+00:00",
+    "AnalysisCount": 119,
     "IsReliable": true
   },
   "NOVA-X-PANEL/NOVA-X-PANEL": {
@@ -1077,7 +1081,6 @@
     "KnownSubPaths": [
       "output/protocols/vless.txt",
       "output/protocols/vmess.txt",
-      "output/Countries/Russia.txt",
       "output/protocols/trojan.txt",
       "output/all/configs_base64.txt",
       "output/all/configs.txt",
@@ -1095,9 +1098,9 @@
       "output/transports/grpc_reality_base64.txt",
       "output/transports/xhttp_reality_base64.txt"
     ],
-    "TotalNodes": 924,
-    "LastAnalyzed": "2026-12-17T21:56:34.3703505+00:00",
-    "AnalysisCount": 95,
+    "TotalNodes": 957,
+    "LastAnalyzed": "2026-12-18T04:49:10.0634671+00:00",
+    "AnalysisCount": 96,
     "IsReliable": true
   },
   "SzeChiaHao/FreeNodesDaily": {
@@ -1113,18 +1116,18 @@
     "FullName": "DaBao-Lee/V2RayN-NodeShare",
     "Category": 0,
     "KnownSubPaths": [
-      "nodes_output/mibei77_1_2026\u5E7412\u670816\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9197\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
-      "nodes_output/mibei77_2_2026\u5E7412\u670815\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9193\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
-      "nodes_output/mibei77_1_2026\u5E7412\u670816\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9197\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml",
-      "nodes_output/mibei77_2_2026\u5E7412\u670815\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9193\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml",
-      "nodes_output/yudou789_1_2026\u5E7412\u670816\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9170\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
-      "nodes_output/yudou789_2_2026\u5E7412\u670815\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9149\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
-      "nodes_output/yudou789_1_2026\u5E7412\u670816\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9170\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml",
-      "nodes_output/yudou789_2_2026\u5E7412\u670815\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9149\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml"
+      "nodes_output/mibei77_1_2026\u5E7412\u670818\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9253\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
+      "nodes_output/mibei77_2_2026\u5E7412\u670817\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9255\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
+      "nodes_output/mibei77_1_2026\u5E7412\u670818\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9253\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml",
+      "nodes_output/mibei77_2_2026\u5E7412\u670817\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9255\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml",
+      "nodes_output/yudou789_1_2026\u5E7412\u670818\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9260\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
+      "nodes_output/yudou789_2_2026\u5E7412\u670817\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9277\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_v2ray.txt",
+      "nodes_output/yudou789_1_2026\u5E7412\u670818\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9260\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml",
+      "nodes_output/yudou789_2_2026\u5E7412\u670817\u65E5\u514D\u8D39\u7CBE\u9009\u8282\u70B9277\u6761_\u53EF\u770B1080P_4K\u89C6\u9891_v2ray_clash_\u5C0F\u706B\u7BAD_clash.yaml"
     ],
-    "TotalNodes": 187,
-    "LastAnalyzed": "2026-12-16T05:47:33.6426015+00:00",
-    "AnalysisCount": 14,
+    "TotalNodes": 277,
+    "LastAnalyzed": "2026-12-18T04:49:05.6220062+00:00",
+    "AnalysisCount": 15,
     "IsReliable": true
   },
   "KazuhaHub/Passwall-Sub-Panel": {
@@ -1175,9 +1178,9 @@
     "KnownSubPaths": [
       "MyNodes.txt"
     ],
-    "TotalNodes": 168,
-    "LastAnalyzed": "2026-12-14T07:34:36.8755143+00:00",
-    "AnalysisCount": 7,
+    "TotalNodes": 67,
+    "LastAnalyzed": "2026-12-18T04:49:06.9576342+00:00",
+    "AnalysisCount": 8,
     "IsReliable": true
   },
   "AmirrezaFarnamTaheri/HUNTX": {
@@ -1209,8 +1212,8 @@
       "output/clash.yaml"
     ],
     "TotalNodes": 200,
-    "LastAnalyzed": "2026-12-17T21:56:26.4318459+00:00",
-    "AnalysisCount": 23,
+    "LastAnalyzed": "2026-12-18T04:49:07.502316+00:00",
+    "AnalysisCount": 24,
     "IsReliable": true
   },
   "learnLi/free-nodes": {
@@ -1243,9 +1246,9 @@
       "protocols/tuic.txt",
       "subscriptions/mix-normal.txt"
     ],
-    "TotalNodes": 8769,
-    "LastAnalyzed": "2026-12-17T21:56:22.6029427+00:00",
-    "AnalysisCount": 128,
+    "TotalNodes": 9042,
+    "LastAnalyzed": "2026-12-18T04:49:03.8392181+00:00",
+    "AnalysisCount": 129,
     "IsReliable": true
   },
   "zs350235495-ui/jichangtuijian": {
@@ -1264,8 +1267,8 @@
       "sub.txt"
     ],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:22.6029339+00:00",
-    "AnalysisCount": 116,
+    "LastAnalyzed": "2026-12-18T04:49:04.7322682+00:00",
+    "AnalysisCount": 117,
     "IsReliable": false
   },
   "alireza786786/Free-V2ray-Configs": {
@@ -1482,9 +1485,9 @@
       "out/clash.yaml",
       "out/proxies_only.yaml"
     ],
-    "TotalNodes": 740,
-    "LastAnalyzed": "2026-12-16T23:54:38.0875214+00:00",
-    "AnalysisCount": 41,
+    "TotalNodes": 752,
+    "LastAnalyzed": "2026-12-18T04:49:12.0085511+00:00",
+    "AnalysisCount": 42,
     "IsReliable": true
   },
   "GladiatorEliminate/free-ai-api-proxy": {
@@ -1993,9 +1996,9 @@
     "KnownSubPaths": [
       "sub"
     ],
-    "TotalNodes": 14,
-    "LastAnalyzed": "2026-12-17T21:56:22.6029256+00:00",
-    "AnalysisCount": 53,
+    "TotalNodes": 16,
+    "LastAnalyzed": "2026-12-18T04:49:05.3249591+00:00",
+    "AnalysisCount": 54,
     "IsReliable": true
   },
   "e30goodman/gemini-web-proxy": {
@@ -2036,9 +2039,9 @@
       "hy2.txt",
       "hy2_nodes.txt"
     ],
-    "TotalNodes": 57,
-    "LastAnalyzed": "2026-12-17T21:56:31.5735821+00:00",
-    "AnalysisCount": 57,
+    "TotalNodes": 71,
+    "LastAnalyzed": "2026-12-18T04:49:10.415209+00:00",
+    "AnalysisCount": 58,
     "IsReliable": true
   },
   "amiinnoriizade-lang/abbasaqha-panel": {
@@ -2098,8 +2101,8 @@
       "output/v2rayng.txt"
     ],
     "TotalNodes": 197,
-    "LastAnalyzed": "2026-12-17T21:56:33.4430303+00:00",
-    "AnalysisCount": 48,
+    "LastAnalyzed": "2026-12-18T04:49:10.0767478+00:00",
+    "AnalysisCount": 49,
     "IsReliable": true
   },
   "Leechuihui/FreeHarbor": {
@@ -2117,9 +2120,9 @@
       "sub/all.base64.txt",
       "clients/singbox.json"
     ],
-    "TotalNodes": 38,
-    "LastAnalyzed": "2026-12-17T21:56:22.7806838+00:00",
-    "AnalysisCount": 46,
+    "TotalNodes": 669,
+    "LastAnalyzed": "2026-12-18T04:49:04.0066817+00:00",
+    "AnalysisCount": 47,
     "IsReliable": true
   },
   "ANT1VEN0M/BunkerVPN": {
@@ -2199,8 +2202,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:34.5325311+00:00",
-    "AnalysisCount": 33,
+    "LastAnalyzed": "2026-12-18T04:49:11.7926575+00:00",
+    "AnalysisCount": 34,
     "IsReliable": false
   },
   "dqzaexxpess/brod": {
@@ -2230,8 +2233,8 @@
       "out/merged-v2ray-plain.txt"
     ],
     "TotalNodes": 200,
-    "LastAnalyzed": "2026-12-17T05:23:22.7722891+00:00",
-    "AnalysisCount": 12,
+    "LastAnalyzed": "2026-12-18T04:49:05.863603+00:00",
+    "AnalysisCount": 13,
     "IsReliable": true
   },
   "s2vzbh5s2t-crypto/hakimi": {
@@ -2250,9 +2253,9 @@
       "configs/vmess.txt",
       "configs/vmess-sub.txt"
     ],
-    "TotalNodes": 9,
-    "LastAnalyzed": "2026-12-17T21:56:33.253576+00:00",
-    "AnalysisCount": 34,
+    "TotalNodes": 11,
+    "LastAnalyzed": "2026-12-18T04:49:08.8124619+00:00",
+    "AnalysisCount": 35,
     "IsReliable": true
   },
   "KillerKingSolo/RealityHop": {
@@ -2300,9 +2303,9 @@
       "catalog/all.txt",
       "catalog/hysteria2.txt"
     ],
-    "TotalNodes": 4,
-    "LastAnalyzed": "2026-12-17T21:56:30.7409119+00:00",
-    "AnalysisCount": 28,
+    "TotalNodes": 24,
+    "LastAnalyzed": "2026-12-18T04:49:08.5990313+00:00",
+    "AnalysisCount": 29,
     "IsReliable": true
   },
   "sid200ok/myclaude": {
@@ -2344,8 +2347,8 @@
       "configs_plain_base64.txt"
     ],
     "TotalNodes": 385,
-    "LastAnalyzed": "2026-12-17T21:56:35.6169807+00:00",
-    "AnalysisCount": 20,
+    "LastAnalyzed": "2026-12-18T04:49:11.2010149+00:00",
+    "AnalysisCount": 21,
     "IsReliable": true
   },
   "Berlinye555/vpn-node-crawler": {
@@ -2411,15 +2414,11 @@
       "sub/URI.yml",
       "sub/sub.yml",
       "sub/Clash.yml",
-      "sub/V2Ray.yml",
-      "sub/mihomo.yml",
-      "sub/sing-box.yml",
-      "sub/ClashMeta.yml",
-      "sub/ShadowRocket.yml"
+      "sub/V2Ray.yml"
     ],
-    "TotalNodes": 2394,
-    "LastAnalyzed": "2026-12-17T21:56:40.8195706+00:00",
-    "AnalysisCount": 23,
+    "TotalNodes": 3675,
+    "LastAnalyzed": "2026-12-18T04:49:14.7978973+00:00",
+    "AnalysisCount": 24,
     "IsReliable": true
   },
   "kazeyukiro/3m-ui": {
@@ -2443,8 +2442,8 @@
       "assets/fallback.yaml"
     ],
     "TotalNodes": 40,
-    "LastAnalyzed": "2026-12-17T21:56:38.3460624+00:00",
-    "AnalysisCount": 18,
+    "LastAnalyzed": "2026-12-18T04:49:12.9277757+00:00",
+    "AnalysisCount": 19,
     "IsReliable": true
   },
   "deezertidal/freevpn": {
@@ -2452,8 +2451,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T12:44:00.0386803+00:00",
-    "AnalysisCount": 21,
+    "LastAnalyzed": "2026-12-18T04:49:16.1484955+00:00",
+    "AnalysisCount": 22,
     "IsReliable": false
   },
   "free-nodes/v2rayfree": {
@@ -2463,17 +2462,17 @@
       "sub"
     ],
     "TotalNodes": 61,
-    "LastAnalyzed": "2026-12-17T05:23:35.2242337+00:00",
-    "AnalysisCount": 7,
+    "LastAnalyzed": "2026-12-18T04:49:15.3527169+00:00",
+    "AnalysisCount": 8,
     "IsReliable": true
   },
   "WLget/V2ray_free": {
     "FullName": "WLget/V2ray_free",
     "Category": 1,
     "KnownSubPaths": [],
-    "TotalNodes": 68,
-    "LastAnalyzed": "2026-12-17T05:23:36.9242619+00:00",
-    "AnalysisCount": 7,
+    "TotalNodes": 113,
+    "LastAnalyzed": "2026-12-18T04:49:15.8501412+00:00",
+    "AnalysisCount": 8,
     "IsReliable": false
   },
   "WLget/V2Ray_configs_64": {
@@ -2492,8 +2491,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:41.605467+00:00",
-    "AnalysisCount": 21,
+    "LastAnalyzed": "2026-12-18T04:49:16.1003725+00:00",
+    "AnalysisCount": 22,
     "IsReliable": false
   },
   "kooker/FreeSubsCheck": {
@@ -2699,9 +2698,9 @@
     "KnownSubPaths": [
       "clash.yaml"
     ],
-    "TotalNodes": 339,
-    "LastAnalyzed": "2026-12-17T21:56:41.3191678+00:00",
-    "AnalysisCount": 10,
+    "TotalNodes": 317,
+    "LastAnalyzed": "2026-12-18T04:49:16.6875221+00:00",
+    "AnalysisCount": 11,
     "IsReliable": true
   },
   "anna1211688/shadowrocket-auto": {
@@ -2727,8 +2726,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T12:44:00.3130298+00:00",
-    "AnalysisCount": 12,
+    "LastAnalyzed": "2026-12-18T04:49:15.147317+00:00",
+    "AnalysisCount": 13,
     "IsReliable": false
   },
   "lucas8864/freesub": {
@@ -2766,8 +2765,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T12:43:59.0940026+00:00",
-    "AnalysisCount": 14,
+    "LastAnalyzed": "2026-12-18T04:49:15.8258266+00:00",
+    "AnalysisCount": 15,
     "IsReliable": false
   },
   "v2raynnodes/clashnode": {
@@ -2981,9 +2980,9 @@
       "sub/asia-fast.yaml",
       "sub/nodes.txt"
     ],
-    "TotalNodes": 51,
-    "LastAnalyzed": "2026-12-17T05:23:31.8559315+00:00",
-    "AnalysisCount": 13,
+    "TotalNodes": 86,
+    "LastAnalyzed": "2026-12-18T04:49:13.4398998+00:00",
+    "AnalysisCount": 14,
     "IsReliable": true
   },
   "hysteria350/free-jichang": {
@@ -3054,8 +3053,8 @@
     "Category": 1,
     "KnownSubPaths": [],
     "TotalNodes": 1,
-    "LastAnalyzed": "2026-12-09T20:23:14.0709353+00:00",
-    "AnalysisCount": 4,
+    "LastAnalyzed": "2026-12-18T04:49:12.9336628+00:00",
+    "AnalysisCount": 5,
     "IsReliable": false
   },
   "onlinewithjun/clash-node-lab": {
@@ -3148,9 +3147,9 @@
     "KnownSubPaths": [
       "clash.yaml"
     ],
-    "TotalNodes": 23,
-    "LastAnalyzed": "2026-12-17T12:43:58.7558314+00:00",
-    "AnalysisCount": 3,
+    "TotalNodes": 27,
+    "LastAnalyzed": "2026-12-18T04:49:13.6854305+00:00",
+    "AnalysisCount": 4,
     "IsReliable": true
   },
   "cloudcat214/clash-subscription-aggregator": {
@@ -3249,9 +3248,9 @@
       "out/2-fast.txt",
       "out/2-fast.yaml"
     ],
-    "TotalNodes": 148,
-    "LastAnalyzed": "2026-12-17T21:56:36.7457953+00:00",
-    "AnalysisCount": 15,
+    "TotalNodes": 149,
+    "LastAnalyzed": "2026-12-18T04:49:11.4259171+00:00",
+    "AnalysisCount": 16,
     "IsReliable": true
   },
   "JackieRooot/clash-verge-nodemark": {
@@ -3268,8 +3267,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-09T03:36:31.2927781+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:13.759185+00:00",
+    "AnalysisCount": 3,
     "IsReliable": false
   },
   "WoodwardChamp/peiqian-jichang": {
@@ -3277,8 +3276,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-09T03:36:32.0327236+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:14.1965791+00:00",
+    "AnalysisCount": 3,
     "IsReliable": false
   },
   "WoodwardChamp/saiboyun-jichang": {
@@ -3286,8 +3285,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-09T03:36:31.9719291+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:13.8837917+00:00",
+    "AnalysisCount": 3,
     "IsReliable": false
   },
   "AbbeyMcDermotts/xinwei-jichang": {
@@ -3295,8 +3294,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-09T03:36:32.2873492+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:14.3873723+00:00",
+    "AnalysisCount": 3,
     "IsReliable": false
   },
   "AbbeyMcDermotts/saiboyun-jichang": {
@@ -3304,8 +3303,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-09T03:36:32.4697883+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:14.5111428+00:00",
+    "AnalysisCount": 3,
     "IsReliable": false
   },
   "AbbeyMcDermotts/peiqian-jichang": {
@@ -3313,8 +3312,8 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-09T03:36:33.1469631+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:14.7622024+00:00",
+    "AnalysisCount": 3,
     "IsReliable": false
   },
   "nodesfree/clashnode": {
@@ -3403,9 +3402,9 @@
       "Splitted-By_Protocol/tuic.txt",
       "All/All_Configs_Sub.txt"
     ],
-    "TotalNodes": 8881,
-    "LastAnalyzed": "2026-12-17T21:56:31.3102918+00:00",
-    "AnalysisCount": 16,
+    "TotalNodes": 5239,
+    "LastAnalyzed": "2026-12-18T04:49:08.8542804+00:00",
+    "AnalysisCount": 17,
     "IsReliable": true
   },
   "sravanyadav-19/NumClash": {
@@ -3692,9 +3691,9 @@
       "subs/free-nodes.yaml",
       "subs/free-nodes.base64.txt"
     ],
-    "TotalNodes": 31,
-    "LastAnalyzed": "2026-12-16T05:47:46.6094712+00:00",
-    "AnalysisCount": 4,
+    "TotalNodes": 56,
+    "LastAnalyzed": "2026-12-18T04:49:13.4516302+00:00",
+    "AnalysisCount": 5,
     "IsReliable": true
   },
   "ts-sf/fly": {
@@ -3792,9 +3791,9 @@
       "Subscribes/sub13.txt",
       "Subscribes/sub14.txt"
     ],
-    "TotalNodes": 389,
-    "LastAnalyzed": "2026-12-17T21:56:31.4279312+00:00",
-    "AnalysisCount": 11,
+    "TotalNodes": 363,
+    "LastAnalyzed": "2026-12-18T04:49:08.948227+00:00",
+    "AnalysisCount": 12,
     "IsReliable": true
   },
   "2778277877778/mihomo-lite": {
@@ -4142,9 +4141,9 @@
     "KnownSubPaths": [
       "clash.yaml"
     ],
-    "TotalNodes": 42,
-    "LastAnalyzed": "2026-12-17T21:56:37.6554098+00:00",
-    "AnalysisCount": 4,
+    "TotalNodes": 35,
+    "LastAnalyzed": "2026-12-18T04:49:12.6539784+00:00",
+    "AnalysisCount": 5,
     "IsReliable": true
   },
   "llisqq/vpngate-jp-sub": {
@@ -4303,8 +4302,8 @@
       "rust/fixtures/parsing/01-yaml-subscription.yaml"
     ],
     "TotalNodes": 8,
-    "LastAnalyzed": "2026-12-17T12:43:57.549105+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:12.8344331+00:00",
+    "AnalysisCount": 3,
     "IsReliable": true
   },
   "Jayvinz/agent-aware-proxy": {
@@ -4343,8 +4342,8 @@
       "manual/nodes.yaml"
     ],
     "TotalNodes": 1999,
-    "LastAnalyzed": "2026-12-17T21:56:38.4028154+00:00",
-    "AnalysisCount": 2,
+    "LastAnalyzed": "2026-12-18T04:49:14.3453472+00:00",
+    "AnalysisCount": 3,
     "IsReliable": true
   },
   "lyy00702/clash-node-aggregator": {
@@ -4376,9 +4375,9 @@
       "sub/v2raytun/for-russia.txt",
       "sub/v2raytun/ru-whitelist.txt"
     ],
-    "TotalNodes": 74,
-    "LastAnalyzed": "2026-12-17T21:56:33.276192+00:00",
-    "AnalysisCount": 3,
+    "TotalNodes": 66,
+    "LastAnalyzed": "2026-12-18T04:49:09.1246228+00:00",
+    "AnalysisCount": 4,
     "IsReliable": true
   },
   "Jinhui1129/NetEnv": {
@@ -4511,9 +4510,9 @@
     "FullName": "free18/v2ray",
     "Category": 1,
     "KnownSubPaths": [],
-    "TotalNodes": 393,
-    "LastAnalyzed": "2026-12-17T05:23:37.9786023+00:00",
-    "AnalysisCount": 1,
+    "TotalNodes": 537,
+    "LastAnalyzed": "2026-12-18T04:49:15.1509358+00:00",
+    "AnalysisCount": 2,
     "IsReliable": false
   },
   "gentslava/submerge": {
@@ -4521,8 +4520,19 @@
     "Category": 0,
     "KnownSubPaths": [],
     "TotalNodes": 0,
-    "LastAnalyzed": "2026-12-17T21:56:38.5818179+00:00",
-    "AnalysisCount": 1,
+    "LastAnalyzed": "2026-12-18T04:49:12.4577888+00:00",
+    "AnalysisCount": 2,
     "IsReliable": false
+  },
+  "LuYquan/urnetwork-subscription": {
+    "FullName": "LuYquan/urnetwork-subscription",
+    "Category": 0,
+    "KnownSubPaths": [
+      "flclash.yaml"
+    ],
+    "TotalNodes": 6,
+    "LastAnalyzed": "2026-12-18T04:49:13.7302311+00:00",
+    "AnalysisCount": 1,
+    "IsReliable": true
   }
 }
